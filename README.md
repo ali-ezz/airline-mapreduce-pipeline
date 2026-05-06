@@ -1,4 +1,4 @@
-# Enterprise Airline & Attendance Big Data Pipeline
+# Advanced Enterprise Airline & Attendance Big Data Pipeline
 
 A production-grade end-to-end pipeline for synthetic airline and employee attendance analytics using Hadoop MapReduce, Docker, and automated validation.
 
