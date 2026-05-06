@@ -1,19 +1,19 @@
-# Advanced Enterprise Airline & Attendance Big Data Pipeline
+# Enterprise Airline Attendance Pipeline
 
-A production-grade end-to-end pipeline for synthetic airline and employee attendance analytics using Hadoop MapReduce, Docker, and automated validation.
+A polished enterprise-grade data pipeline for synthetic airline and attendance analytics using Hadoop MapReduce, Docker, and SQLite validation.
 
 ## Overview
 
-This repository delivers a complete Big Data engineering showcase that generates synthetic data, organizes it into a data hub, executes distributed Hadoop MapReduce jobs, validates output, and persists results to SQLite. It is designed for enterprise-style workflows with scalable dataset generation, custom Hadoop partitioning, and deterministic validation.
+This repository demonstrates a full Big Data engineering workflow for enterprise analytics. It generates synthetic airline and attendance data, executes Hadoop MapReduce jobs in a Docker environment, validates outputs, and loads results into SQLite.
 
 ## Features
 
-- Synthetic data generation for flights, cache logs, attendance, and master data
-- Hadoop MapReduce implementation with map-side join and custom partitioner
-- Docker-based Hadoop environment for repeatable execution
-- Automated validation against expected outputs
-- SQLite database population and data quality reporting
-- Structured Data Hub organization and enterprise master dataset creation
+- Synthetic data generation for airline flights, attendance, and master datasets
+- Hadoop MapReduce jobs with custom partitioning and join logic
+- Docker-based Hadoop execution for reproducible runs
+- Data validation reports and deterministic verification
+- SQLite persistence for final datasets
+- Clear structure for configuration, generated data, and automation scripts
 
 ## Tech Stack
 
@@ -21,31 +21,41 @@ This repository delivers a complete Big Data engineering showcase that generates
 - Java 8+ with Hadoop MapReduce for distributed processing
 - Docker for containerized Hadoop execution
 - SQLite for local relational persistence
-- pandas and numpy for CSV processing and dataset creation
+- pandas and numpy for data processing
 
 ## Installation
 
 1. Clone the repository:
     ```bash
-    git clone https://github.com/ali-ezz/-engineer-a-production-grade-end-to-end-Big-Data-pipeline-that-demonstrates-advanced-proficiency-.git
-    cd -engineer-a-production-grade-end-to-end-Big-Data-pipeline-that-demonstrates-advanced-proficiency-
+    git clone https://github.com/ali-ezz/enterprise-airline-attendance-big-data-pipeline.git
+    cd enterprise-airline-attendance-big-data-pipeline
     ```
 2. Create and activate a Python virtual environment:
     ```bash
     python3 -m venv .venv
     source .venv/bin/activate
     ```
-3. Install Python dependencies:
+3. Install the Python dependencies:
     ```bash
     pip install -r requirements.txt
     ```
-4. Configure environment variables by copying `.env.example` and updating values as needed.
+4. Copy the environment example and update the values for your setup:
+    ```bash
+    cp .env.example .env
+    ```
+
+## Environment Variables
+
+Update `.env` with your local environment values. Required variables include:
+
+- `PROJECT_ROOT` — the project root directory
+- `JAVA_HOME` — Java Development Kit root
+- `HADOOP_HOME` — Hadoop installation root
+- `HADOOP_CLASSPATH` — Hadoop classpath for Java execution
 
 ## Usage
 
-### Prepare environment
-
-Set required environment variables in your shell or load them from `.env.example`:
+### Prepare the system environment
 
 ```bash
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-11.jdk/Contents/Home
@@ -53,76 +63,59 @@ export HADOOP_HOME=/usr/local/hadoop
 export PROJECT_ROOT="$PWD"
 ```
 
-### Generate datasets
+### Run the full pipeline
+
+Use the provided orchestration script for an end-to-end run:
 
 ```bash
-python scripts/generate_datasets.py
+bash hadoop-tasks/scripts/generate_and_run_full.sh
 ```
 
-### Build the database
+### Build the SQLite database
 
 ```bash
 python data_master/build_database.py
 ```
 
-### Organize the Data Hub
+### Organize generated data and enterprise masters
 
 ```bash
-python scripts/organize_data_hub.py
-python scripts/build_enterprise_masters.py
+python hadoop-tasks/scripts/organize_data_hub.py
+python hadoop-tasks/scripts/build_enterprise_masters.py
 ```
 
-### Run the full pipeline
+### Validate outputs
 
 ```bash
-bash run_full_app.sh
-```
-
-### Validate Hadoop output
-
-```bash
-python scripts/verify_datasets.py
+python hadoop-tasks/scripts/verify_datasets.py
 ```
 
 ## Project Structure
 
-- `config/` - Hadoop job configuration and properties
-- `data/` - input and cache staging paths for Hadoop execution
-- `data_master/` - database build scripts
-- `data_hub/` - generated CSV data, manifests, and database output
-- `final_database/` - final persisted database artifacts
-- `hadoop-tasks/` - Hadoop MapReduce source, Docker container, and task scripts
-- `scripts/` - generation, orchestration, and validation scripts
-- `tests/` - basic repository integrity tests
-
-## Environment Variables
-
-See `.env.example` for required variables. Key paths include:
-
-- `JAVA_HOME` — Java Development Kit root
-- `HADOOP_HOME` — Hadoop installation root
-- `PROJECT_ROOT` — project root directory for relative path resolution
+- `config/` — Hadoop job configuration and properties
+- `data/` — input and cache staging for Hadoop execution
+- `data_master/` — database build and validation scripts
+- `data_hub/` — generated CSV data and intermediate results
+- `final_database/` — final persisted SQLite artifacts
+- `hadoop-tasks/` — Hadoop MapReduce source, Docker container setup, and task automation
+- `.github/` — issue and pull request templates
+- `tests/` — repository-level tests
 
 ## Results
 
 The project produces:
 
-- validated Hadoop MapReduce outputs
-- `data_quality_report.json`
-- SQLite databases in `data_hub/database/` and `final_database/database/`
-- deterministic validation reports for Task 2 and Task 18
+- validated Hadoop MapReduce output data
+- `data_quality_report.json` and deterministic validation reports
+- SQLite databases in `final_database/database/`
+- a structured enterprise data hub for downstream analytics
 
-## Roadmap
+## Future Improvements
 
-- Add automated integration tests for the pipeline
-- Harden Docker Hadoop build and runtime compatibility
-- Introduce metrics collection for execution time and data throughput
-- Add optional deployment scripts for cloud-based Hadoop clusters
-
-## Credits
-
-- Repository author: ali-ezz
-- Project concept: end-to-end Big Data pipeline covering Hadoop map-side join and custom partitioner patterns
+- Add automated integration and regression tests
+- Harden Docker/Hadoop compatibility across macOS and Linux
+- Add performance metrics tracking and throughput reporting
+- Support optional cloud deployment for scalable Hadoop clusters
 
 ## License
 
