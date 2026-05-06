@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.env
+
+# Byte-compiled / optimized / DLL files
+*.so
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Hadoop / Java / build artifacts
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# Docker
+docker-compose.override.yml
+**/tmp/
+**/logs/
+**/output/
+
+# Hadoop task outputs
+hadoop-tasks/output/
+
+# Data archives
+*.zip
+*.tar.gz
+*.tgz
+
+# Generated project files
+*.cache
