@@ -94,4 +94,4 @@ Team project. Members from the commit history:
 
 ## License
 
-[GNU AGPL-3.0](LICENSE), the license of the original repository.
+[MIT](LICENSE).
