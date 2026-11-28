@@ -53,3 +53,11 @@ hadoop-tasks/output/
 
 # Generated project files
 *.cache
+
+# Pipeline data (created by runs)
+data_hub/
+outputs/
+hadoop-tasks/task2/*.csv
+hadoop-tasks/task18/*.csv
+hadoop-tasks/*_execution_log.txt
+.pytest_cache/
